@@ -1,17 +1,44 @@
-import Note from "./components/Note"
+import { useState } from "react"
+import DisplayNote from "./components/Display"
+
 const App = (props) => {
 
-  const {notes} = props
+  //a state that gets initialized with the initial notes array passed in the props
+  const [notes, setNotes] = useState(props.notes)
+  const [newNote, setNewNote] = useState("")
+  const [showAll, setShowAll] = useState(true)
 
+
+
+  // App Function
+  const addNote = (event) => {
+    event.preventDefault()
+
+    const notesObject = {
+      content: newNote,
+      important: Math.random() < 0.5, //50% chance
+      id: String(notes.length + 1)
+    }
+
+    setNotes(notes.concat(notesObject))
+    setNewNote("")
+  }
+
+  // This is because no default action occurs on an input change, unlike a form submission.
+  const handleNoteChange = (event) => {
+    console.log(event.target.value)
+    setNewNote(event.target.value)
+  }
+
+  
   return(
     <div>
         <h1>Notes</h1>
-        <ul>
-          {notes.map((note, index) => 
-            // <li key={index}> {note.content}</li>
-            <Note key={note.id} index={index} note={note} />
-          )}
-        </ul>
+        <DisplayNote notes={notes} />
+        <form onSubmit={addNote}>
+          <input onChange={handleNoteChange} value={newNote} type="text" placeholder="enter notes"/>
+          <button type="submit">Save</button>
+        </form>
     </div>
   )
 }

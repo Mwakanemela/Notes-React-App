@@ -9,3 +9,9 @@ cd introdemo
 npm install
 
 npm run dev
+
+
+### event.preventDefault()
+// prevents the default action of submitting a form
+// The default action would, among other things, cause the page to reload.
+    
