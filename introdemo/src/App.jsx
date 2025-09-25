@@ -46,6 +46,10 @@ const App = () => {
     .then(returnedNote => {
       setNotes(notes.map(note => note.id === id ? returnedNote: note))
     })
+    .catch(error => {
+      alert(`${note.content} not found`)
+      setNotes(notes.filter(n => n.id !== id))
+    })
   }
   
   return(
