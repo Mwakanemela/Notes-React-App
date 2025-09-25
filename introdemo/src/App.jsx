@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
 import DisplayNote from "./components/Display"
+import Form from './components/Form'
 
 const App = () => {
 
@@ -20,34 +21,31 @@ const App = () => {
     })
 }, [])
   // App Function
-  const addNote = (event) => {
-    event.preventDefault()
+  // const addNote = (event) => {
+  //   event.preventDefault()
 
-    const notesObject = {
-      content: newNote,
-      important: Math.random() < 0.5, //50% chance
-      id: String(notes.length + 1)
-    }
+  //   const notesObject = {
+  //     content: newNote,
+  //     important: Math.random() < 0.5, //50% chance
+  //     id: String(notes.length + 1)
+  //   }
 
-    setNotes(notes.concat(notesObject))
-    setNewNote("")
-  }
+  //   setNotes(notes.concat(notesObject))
+  //   setNewNote("")
+  // }
 
-  // This is because no default action occurs on an input change, unlike a form submission.
-  const handleNoteChange = (event) => {
-    // console.log(event.target.value)
-    setNewNote(event.target.value)
-  }
+  const addNote = (newNote) => {
+    
+    setNotes([...notes, newNote]);
+  };
+  
 
   
   return(
     <div>
         <h1>Notes</h1>
         <DisplayNote notes={notes} />
-        <form onSubmit={addNote}>
-          <input onChange={handleNoteChange} value={newNote} type="text" placeholder="enter notes"/>
-          <button type="submit">Save</button>
-        </form>
+        <Form addNote={addNote} notes={notes} />
     </div>
   )
 }
