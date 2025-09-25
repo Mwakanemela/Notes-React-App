@@ -1,9 +1,7 @@
 const Note = ({index, note, toggleNoteImportance}) => {
   
   const label = note.important ? "Make note not important" : "Make important" 
-  const buttonClick = ()=> {
-      console.log("button clicked")
-  }
+ console.log(note.id)
   return (
     <li>
       {index} {note.content}

@@ -24,6 +24,41 @@
       "id": "6ce4",
       "content": "fullstackopen",
       "important": true
+    },
+    {
+      "id": "e0da",
+      "content": "my new note",
+      "important": true
+    },
+    {
+      "id": "c01d",
+      "content": "hi",
+      "important": true
+    },
+    {
+      "id": "7fa0",
+      "content": "hello world",
+      "important": true
+    },
+    {
+      "id": "abfc",
+      "content": "me",
+      "important": false
+    },
+    {
+      "id": "c38f",
+      "content": "bobo",
+      "important": false
+    },
+    {
+      "id": "42c5",
+      "content": "er",
+      "important": true
+    },
+    {
+      "id": "339b",
+      "content": "yo",
+      "important": true
     }
   ]
 }
