@@ -8,9 +8,9 @@ const Form = ({addNote, notes}) => {
 
         if(newNote !== "") {
             const newNoteOject = {
-                content: id,
+                content: newNote,
                 important: Math.random() < 0.5, //50% chance
-                id: String(notes.length + 1)
+                // id: String(notes.length + 1)
             }
             
             const noteExists = notes.some(note => note.content === newNote);

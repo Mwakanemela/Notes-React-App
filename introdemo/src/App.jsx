@@ -35,8 +35,15 @@ const App = () => {
   // }
 
   const addNote = (newNote) => {
-    
+    axios
+    .post('http://localhost:3001/notes', newNote)
+    .then(response => {
+      console.log(response)
+    })
+    //re-render notes/update app component state
     setNotes([...notes, newNote]);
+    //OR
+    // setNotes(notes.concat(response.data))
   };
   
 
