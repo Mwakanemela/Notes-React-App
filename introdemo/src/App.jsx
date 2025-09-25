@@ -10,30 +10,19 @@ const App = () => {
   const [newNote, setNewNote] = useState("")
   const [showAll, setShowAll] = useState(true)
 
+   // App Functions
 
+   //get data from json-server
  useEffect(() => {
-  console.log('effect')
   axios
     .get('http://localhost:3001/notes')
     .then(response => {
-      console.log('promise fulfilled')
       setNotes(response.data)
     })
-}, [])
-  // App Function
-  // const addNote = (event) => {
-  //   event.preventDefault()
+  }, [])
+ 
 
-  //   const notesObject = {
-  //     content: newNote,
-  //     important: Math.random() < 0.5, //50% chance
-  //     id: String(notes.length + 1)
-  //   }
-
-  //   setNotes(notes.concat(notesObject))
-  //   setNewNote("")
-  // }
-
+  //add data to json-server
   const addNote = (newNote) => {
     axios
     .post('http://localhost:3001/notes', newNote)
@@ -46,12 +35,28 @@ const App = () => {
     // setNotes(notes.concat(response.data))
   };
   
+  
+  const updateNoteImportance = (id) => {
+    const url = `http://localhost:3001/notes/${id}`
+    const note = notes.find(note => note.id === id)
 
+    // we create a new object that is an exact copy of the old note, apart from the important property that has the value flipped
+    const changedNote = {...note, important: !note.important}
+
+    axios.put(url, changedNote)
+    .then(response => {
+      setNotes(notes.map(note => note.id === id ? response.data: note))
+    })
+  }
   
   return(
     <div>
         <h1>Notes</h1>
-        <DisplayNote notes={notes} />
+        <DisplayNote
+          updateNoteImportance={updateNoteImportance} 
+          notes={notes} 
+        />
+        <h2>Create new note</h2>
         <Form addNote={addNote} notes={notes} />
     </div>
   )
