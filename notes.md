@@ -10,6 +10,14 @@ npm install
 
 npm run dev
 
+## Create json server
+Create a file named db.json in the root directory
+npx json-server --port 3001 db.json
+http://localhost:3001/notes 
+
+References: 
+    1) https://github.com/typicode/json-server
+    2) https://fullstackopen.com/en/part2/getting_data_from_server
 
 ### event.preventDefault()
 // prevents the default action of submitting a form
