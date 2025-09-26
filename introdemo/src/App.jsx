@@ -52,12 +52,20 @@ const App = () => {
     })
   }
   
+  const deleteNoteById = (id) => {
+    noteService.deleteNote(id)
+    .then(responseData => {
+      console.log("Note deleted")
+      setNotes(notes.filter(n => n.id !== id))
+    })
+  }
   return(
     <div>
         <h1>Notes</h1>
         <DisplayNote
           updateNoteImportance={updateNoteImportance} 
           notes={notes} 
+          deleteNoteById={deleteNoteById}
         />
         <h2>Create new note</h2>
         <Form addNote={addNote} notes={notes} />

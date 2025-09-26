@@ -1,11 +1,11 @@
-const Note = ({index, note, toggleNoteImportance}) => {
+const Note = ({index, note, toggleNoteImportance, deleteNote}) => {
   
   const label = note.important ? "Make note not important" : "Make important" 
- console.log(note.id)
   return (
     <li>
       {index} {note.content}
       <button onClick={toggleNoteImportance}>{label}</button>
+      <button onClick={deleteNote}>Delete</button>
     </li>
     
   )

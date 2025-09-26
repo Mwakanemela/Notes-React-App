@@ -2,7 +2,7 @@ import Note from "./Note";
 import { useState } from "react";
 import axios from "axios";
 
-const DisplayNote = ({notes, updateNoteImportance}) => {
+const DisplayNote = ({notes, updateNoteImportance, deleteNoteById}) => {
 
   const [showAll, setShowAll] = useState(true)
   const notesToShow = showAll
@@ -11,6 +11,11 @@ const DisplayNote = ({notes, updateNoteImportance}) => {
 
   const toggleNoteImportance = (id) => {
     updateNoteImportance(id)
+  }
+  const deleteNote = (id) => {
+    const confirmed = window.confirm('Are you sure you want to delete this note?');
+    if (!confirmed) return;
+    deleteNoteById(id)
   }
     return(
       <div>
@@ -23,6 +28,7 @@ const DisplayNote = ({notes, updateNoteImportance}) => {
             <Note 
              key={note.id} index={index} note={note} 
              toggleNoteImportance={() => toggleNoteImportance(note.id)}
+             deleteNote={() => deleteNote(note.id)}
              />
           )}
         </ul>
