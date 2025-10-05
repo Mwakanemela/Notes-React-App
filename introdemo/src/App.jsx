@@ -3,12 +3,13 @@ import axios from 'axios'
 import DisplayNote from "./components/Display"
 import Form from './components/Form'
 import noteService from "./services/notes"
+import Notification from "./components/Notification"
 
 const App = () => {
 
   //a state that gets initialized with the initial notes array passed in the props
   const [notes, setNotes] = useState([])
-
+const [errorMessage, setErrorMessage] = useState('some error happened...')
    // App Functions
 
    //get data from json-server
@@ -47,7 +48,13 @@ const App = () => {
       setNotes(notes.map(note => note.id === id ? returnedNote: note))
     })
     .catch(error => {
-      alert(`${note.content} not found`)
+      // alert(`${note.content} not found`)
+      setErrorMessage(
+          `Note '${note.content}' was already removed from server`
+        )
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 5000)
       setNotes(notes.filter(n => n.id !== id))
     })
   }
@@ -62,6 +69,7 @@ const App = () => {
   return(
     <div>
         <h1>Notes</h1>
+        <Notification message={errorMessage} />
         <DisplayNote
           updateNoteImportance={updateNoteImportance} 
           notes={notes} 
