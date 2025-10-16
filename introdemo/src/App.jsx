@@ -4,12 +4,13 @@ import DisplayNote from "./components/Display"
 import Form from './components/Form'
 import noteService from "./services/notes"
 import Notification from "./components/Notification"
+import Footer from './components/Footer'
 
 const App = () => {
 
   //a state that gets initialized with the initial notes array passed in the props
   const [notes, setNotes] = useState([])
-const [errorMessage, setErrorMessage] = useState('some error happened...')
+  const [errorMessage, setErrorMessage] = useState()
    // App Functions
 
    //get data from json-server
@@ -77,6 +78,7 @@ const [errorMessage, setErrorMessage] = useState('some error happened...')
         />
         <h2>Create new note</h2>
         <Form addNote={addNote} notes={notes} />
+        <Footer />
     </div>
   )
 }
