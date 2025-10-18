@@ -5,6 +5,10 @@ import axios from "axios";
 const DisplayNote = ({notes, updateNoteImportance, deleteNoteById}) => {
 
   const [showAll, setShowAll] = useState(true)
+  // do not render anything if notes is still null
+  if (!notes) { 
+    return null 
+  }
   const notesToShow = showAll
     ? notes
     : notes.filter(note => note.important)

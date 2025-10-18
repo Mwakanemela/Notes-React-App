@@ -9,8 +9,8 @@ import Footer from './components/Footer'
 const App = () => {
 
   //a state that gets initialized with the initial notes array passed in the props
-  const [notes, setNotes] = useState([])
-  const [errorMessage, setErrorMessage] = useState()
+  const [notes, setNotes] = useState(null)
+const [errorMessage, setErrorMessage] = useState()
    // App Functions
 
    //get data from json-server
