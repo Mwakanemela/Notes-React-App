@@ -3,8 +3,11 @@ import axios from 'axios'
 //for using json-server
 // const baseUrl = 'http://localhost:3001/notes'
 
-//for nodejs-express server
-const baseUrl = 'http://localhost:3001/api/notes'
+//for nodejs-express server for local development
+// const baseUrl = 'http://localhost:3001/api/notes'
+
+//for deployment on the internet
+const baseUrl = "/api/notes"
 
 const getAll = () => {
   const request = axios.get(baseUrl)
