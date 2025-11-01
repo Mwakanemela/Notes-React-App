@@ -1,5 +1,8 @@
 const express = require('express')
+var morgan = require("morgan")
+
 const app = express()
+
 
 // MIDDLEWARE
 //to be able to process json request
