@@ -1,4 +1,6 @@
 const express = require('express')
+const cors = require("cors")
+
 // var morgan = require("morgan")
 
 const app = express()
@@ -7,6 +9,7 @@ const app = express()
 // MIDDLEWARE
 //to be able to process json request
 app.use(express.json())
+app.use(cors())
 
 //My middleware that prints nfo about every request
 const requestLogger = (request, response, next) => {
