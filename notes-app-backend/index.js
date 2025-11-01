@@ -1,6 +1,21 @@
 const express = require('express')
 const app = express()
 
+// MIDDLEWARE
+//to be able to process json request
+app.use(express.json())
+
+//My middleware that prints nfo about every request
+const requestLogger = (request, response, next) => {
+  console.log("Method: ", request.method)
+  console.log("Path: ", request.path)
+  console.log("Body: ", request.body)
+  console.log("----------------")
+  next() //next function yields control to the next middleware
+}
+
+app.use(requestLogger)
+
 let notes = [
   {
     id: "1",
@@ -45,6 +60,40 @@ app.delete('/api/notes/:id', (request, response) => {
   response.status(204).end()
 })
 
+// receiving data
+const generateId = () => {
+  const maxId = notes.length > 0
+    ? Math.max(...notes.map(n => Number(n.id)))
+    : 0
+  return String(maxId + 1)
+}
+
+app.post('/api/notes', (request, response) => {
+  const body = request.body
+
+  if (!body.content) {
+    return response.status(400).json({ 
+      error: 'content missing' 
+    })
+  }
+
+  const note = {
+    content: body.content,
+    important: body.important || false,
+    id: generateId(),
+  }
+
+  notes = notes.concat(note)
+
+  response.json(note)
+})
+
+//This middleware will be used for catching requests made to non-existent routes
+const unknownEndpoint = (request, response) => {
+  response.status(404).send({ error: 'unknown endpoint' })
+}
+
+app.use(unknownEndpoint)
 
 const PORT = 3001
 app.listen(PORT, () => {
