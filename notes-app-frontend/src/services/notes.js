@@ -1,5 +1,10 @@
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/notes'
+
+//for using json-server
+// const baseUrl = 'http://localhost:3001/notes'
+
+//for nodejs-express server
+const baseUrl = 'http://localhost:3001/api/notes'
 
 const getAll = () => {
   const request = axios.get(baseUrl)
